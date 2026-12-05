@@ -29,3 +29,6 @@
 ## CI 執行紀錄
 - [第一輪 GitHub Actions](https://github.com/kcyu2409-ui/case-graph/actions/runs/47537634088)：Node.js 22 環境 27/27 模擬 DOM 通過，含原生 URL API；Chromium 因 ubuntu-latest 已切換 26.04，與 Playwright 1.56.1 不相容，安裝失敗，瀏覽器測試未執行。
 - 已固定 runner 為 ubuntu-24.04，重新觸發測試。以實際 Actions 結果為準，不把失敗或尚未完成記為通過。
+
+## v2.3 社群互動增量驗收（2026-12-06）
+新增 10 品牌、五題挑戰、隨機比較、選取六品牌的圖卡。發現模擬 DOM 測試解析器未支援 h3 標籤的數字，造成初次測試初始化失敗；修正解析器後 32/32 通過（模擬 URL），已更新 GitHub Actions 的原生 URL 與 Chromium/PNG 下載測試。尚不以 v2.2 的瀏覽器通過證明 v2.3 通過。品牌來源仍須人為定期核對；真人測試及獨立審計未完成。
