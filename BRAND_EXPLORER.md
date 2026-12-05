@@ -30,3 +30,8 @@
 | Think Aloud、獨立審計 | 真人與乾淨對話 | 尚未完成 |
 
 27/27 模擬 DOM 驗證通過（非真實瀏覽器）。測試細節、錯誤分析與限制見 [VALIDATION.md](VALIDATION.md)，反思見 [REFLECTION.md](REFLECTION.md)。舊版 TEST.md、EVAL.md 不代表新版結果。
+
+## v2.3 社群互動增量規格（2026-12-06）
+首頁先提供五題認親挑戰、隨機配對與最多六個品牌的個人消費圖卡，原探索工作台保留。題目只問資料中是否有已核對路徑，不判定實際共同股權。測驗與個人圖卡使用內建資料；隨機配對使用目前工作區。圖卡下載 PNG，失敗時 SVG 備援，不傳輸姓名或金額。
+本版 26 品牌、36 節點、32 關係。新增品牌來源：[王品台灣直營](https://www.wowprime.com/zh-tw/investors-sub-menu/about-wowprime/brand-introduction/taiwan)、[瓦城泰統 Our Brands](https://www.ttfb.com/en)、[台灣就業通六角國際公司介紹](https://job.taiwanjobs.gov.tw/internet/jobwanted/company_desc2.aspx?EMPLOYER_ID=615074)。不宣稱全台即時股權資料庫。
+增量 EVAL：五題滿分、防重複計分、重玩歸零、不同品牌隨機配對、六品牌上限、兩組新增品牌路徑。模擬 DOM 32/32 通過（URL 為測試替代物，CI 使用原生 URL），真實瀏覽器與 PNG 下載以本版 Actions 實際結果為準。獨立 AI 審計、真人測試仍待完成。
