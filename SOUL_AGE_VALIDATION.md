@@ -17,3 +17,6 @@
 
 ## 導入價值評估
 目前無使用量及節省時間的實測值。正式導入須比較內容製作工時、使用頻率、參與度、維護成本與錯誤風險；先以小規模真人試用收集證據。
+
+## 原生 CI 驗收成功
+[2026-12-06 Soul Age Lab EVAL #11](https://github.com/kcyu2409-ui/case-graph/actions/runs/47622654648)：GitHub Actions 已確認 Node 計分測試與 Playwright Chromium 腳本兩步均成功。腳本驗證開始、八題、返回修改、結果、1080×1350 PNG 下載、分享文字、重新開始與 390px 手機視窗無橫向溢出。這是自動瀏覽器功能驗證，非真人測試或獨立視覺審計。[新版 Pages 部署](https://github.com/kcyu2409-ui/case-graph/actions/runs/47622654366) 已成功。
