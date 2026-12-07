@@ -4,6 +4,10 @@ const p=await b.newPage({viewport:{width:1280,height:900},acceptDownloads:true})
 await p.goto('http://127.0.0.1:8765/justice/');await p.waitForFunction(n=>document.querySelectorAll('#cards .case').length===n,publicCount);
 assert.equal(await p.locator('#categories button').count(),17);
 assert.equal(await p.locator('#categories .topic-icon svg').count(),17);
+assert.equal(await p.locator('#resourceDirectory .directory-item').count(),17);assert.equal(await p.locator('#resourceDirectory .resource-note').count(),27);
+await p.locator('#search').fill('健身房退費');assert.match(await p.locator('#searchAid').innerText(),/1950/);
+await p.locator('#search').fill('車禍');assert.match(await p.locator('#searchAid').innerText(),/交通事故資料申請/);
+await p.locator('#reset').click();
 assert.ok(await p.locator('.hero-art').isVisible());
 await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.ok(await p.locator('#search').isVisible());
 await p.setViewportSize({width:1280,height:900});
