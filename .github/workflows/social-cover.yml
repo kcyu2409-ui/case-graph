@@ -6,6 +6,7 @@ on:
     paths:
       - assets/soul-age-cover.svg
       - assets/office-cover.svg
+      - assets/office-cover-funny.svg
       - .github/workflows/social-cover.yml
 permissions:
   contents: write
@@ -26,12 +27,13 @@ jobs:
         run: |
           rsvg-convert -w 1200 -h 630 assets/soul-age-cover.svg -o assets/soul-age-cover.png
           rsvg-convert -w 1200 -h 630 assets/office-cover.svg -o assets/office-cover.png
+          rsvg-convert -w 1200 -h 630 assets/office-cover-funny.svg -o assets/office-cover-funny.png
           python -c "import struct; p=open('assets/soul-age-cover.png','rb').read(); assert p[:8]==b'\x89PNG\r\n\x1a\n'; assert struct.unpack('>II',p[16:24])==(1200,630); print('PNG 1200x630',len(p),'bytes')"
       - name: Save generated asset
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/soul-age-cover.png assets/office-cover.png
+          git add assets/soul-age-cover.png assets/office-cover.png assets/office-cover-funny.png
           if ! git diff --cached --quiet; then
             git commit -m "Render social preview PNG covers"
             git pull --rebase origin main
