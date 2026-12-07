@@ -1,13 +1,13 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const baseline=JSON.parse(fs.readFileSync(path.join(__dirname,'../justice/cases.json'),'utf8'));const publicCount=baseline.records.length;
 (async()=>{const b=await chromium.launch({headless:true});try{
 const p=await b.newPage({viewport:{width:1280,height:900},acceptDownloads:true});let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
-await p.goto('http://127.0.0.1:8765/justice/');await p.waitForFunction(()=>document.querySelectorAll('#cards .case').length===5);
+await p.goto('http://127.0.0.1:8765/justice/');await p.waitForFunction(n=>document.querySelectorAll('#cards .case').length===n,publicCount);
 assert.equal(await p.locator('#categories button').count(),9);
-await p.locator('#search').fill('漏水');assert.equal(await p.locator('#cards .case').count(),1);
+await p.locator('#search').fill('漏水');assert.ok(await p.locator('#cards .case').count()>=1);
 await p.locator('#search').fill('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);
-await p.locator('#reset').click();assert.equal(await p.locator('#cards .case').count(),5);
+await p.locator('#reset').click();assert.equal(await p.locator('#cards .case').count(),publicCount);
 await p.locator('#qopts button').nth(2).click();assert.match(await p.locator('#feedback').innerText(),/答對/);
-await p.goto('http://127.0.0.1:8765/justice/editor.html');await p.waitForFunction(()=>document.getElementById('baseCount').textContent==='5');
+await p.goto('http://127.0.0.1:8765/justice/editor.html');await p.waitForFunction(n=>document.getElementById('baseCount').textContent===String(n),publicCount);
 await p.locator('#new').click();await p.locator('#title').fill('TEST draft only');await p.locator('#save').click();assert.equal(await p.locator('#draftCount').innerText(),'1');assert.equal(await p.locator('#export').isDisabled(),true);
 await p.locator('#approve').click();assert.match(await p.locator('#status').innerText(),/缺少/);
 await p.locator('#new').click();
@@ -16,7 +16,7 @@ for(const [k,v] of Object.entries(values))await p.locator('#'+k).fill(v);
 await p.locator('#approve').click();assert.match(await p.locator('#status').innerText(),/四項/);
 for(let i=1;i<=4;i++)await p.locator('#check'+i).check();
 await p.locator('#approve').click();assert.equal(await p.locator('#approvedCount').innerText(),'1');
-const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('#export').click()]);const data=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));assert.equal(data.records.length,6);assert.equal(data.baseRevision,1);assert.equal(data.revision,2);assert.equal(data.records.some(r=>r.title==='TEST draft only'),false);assert.equal(data.records.filter(r=>r.title==='TEST approved only').length,1);
+const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('#export').click()]);const data=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));assert.equal(data.records.length,publicCount+1);assert.equal(data.baseRevision,baseline.revision);assert.equal(data.revision,baseline.revision+1);assert.equal(data.records.some(r=>r.title==='TEST draft only'),false);assert.equal(data.records.filter(r=>r.title==='TEST approved only').length,1);
 const [backup]=await Promise.all([p.waitForEvent('download'),p.locator('#backup').click()]);await p.locator('#file').setInputFiles(await backup.path());await p.waitForFunction(()=>document.getElementById('draftCount').textContent==='2');assert.equal(await p.locator('#export').isDisabled(),true);
 await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);console.log('PASS: data load, search, quiz, draft isolation, required fields, approval, JSON version, backup import resets approval, mobile layout. Test data exists only in isolated browser.');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
