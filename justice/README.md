@@ -15,3 +15,12 @@
 
 ## 後續方向
 先建立人工核證的案例庫，再規劃同案比較、可追溯更正及社群圖卡。資料更新不能單靠自動摘要。舊有 Soul Age Lab 及品牌探索器頁面維持不變。
+
+## v0.2 內容管理與更新
+- 公開網站：[justice/](https://kcyu2409-ui.github.io/case-graph/justice/)。九類；目前只有既有五則導讀，其他分類沒有收錄時顯示空結果，不冒充完整資料庫。
+- [案例編輯工作台](https://kcyu2409-ui.github.io/case-graph/justice/editor.html)：公開程式、本機分頁記憶體、沒有登入服務，不是私人雲端後台。可新增/修改、待核證、人工核證、草稿備份及公開 JSON 匯出。不輸入任何未公開採訪素材、受保護個資或公司機密；草稿不放公開 repo。
+- [公開資料](cases.json)：schema version 1、revision 遞增，既有導讀標為 existing-guide，未聲稱已人工核證；新資料必須 approved。修訂原因及日期顯示於前台。工作台檢查必要欄位及官方來源格式，不代表內容真實或已經人工閱讀。
+- 人工發布：從最新公開基準編輯，核對四項聲明後匯出 justice-cases.json。使用 GitHub 登入編輯 justice/cases.json，或在 ChatGPT 明確提供核證通過案號及匯出檔、要求發布。先比較 baseRevision 與目前 revision，不相符時人工合併；只發布已確認變動，不盲目替換。禁止上傳草稿備份。核對部署、來源、版面及搜尋。若要撤稿或更正，需另外由有權限的編輯者明確處理並保留合適的公開更正資訊，不讓本機刪除直接撤稿。
+- 自動每日裁判雷達於台灣時間07:00在 ChatGPT 產生候選及週報；不直接傳入或發布網站，不把無法取得全文的裁判列為已核證。
+- 暫以本機工作台取代私人 Google Sheets 後台（沒有建立雲端審稿資料庫或自動同步）。
+- 11項編輯資料邏輯測試通過（替代環境，URL 使用測試替代物）；另有 [Chromium 驗收](../tests/justice.cjs) 和 [GitHub Actions](https://github.com/kcyu2409-ui/case-graph/actions)，以實際執行狀態為準。真人、獨立安全與內容審計未完成。
