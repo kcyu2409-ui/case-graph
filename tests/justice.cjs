@@ -2,17 +2,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 (async()=>{const b=await chromium.launch({headless:true});try{
 const p=await b.newPage({viewport:{width:1280,height:900},acceptDownloads:true});let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
 await p.goto('http://127.0.0.1:8765/justice/');await p.waitForFunction(n=>document.querySelectorAll('#cards .case').length===n,publicCount);
-assert.equal(await p.locator('#categories button').count(),9);
-assert.equal(await p.locator('#categories .topic-icon svg').count(),9);
+assert.equal(await p.locator('#categories button').count(),17);
+assert.equal(await p.locator('#categories .topic-icon svg').count(),17);
 assert.ok(await p.locator('.hero-art').isVisible());
 await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.ok(await p.locator('#search').isVisible());
 await p.setViewportSize({width:1280,height:900});
 await p.locator('#search').fill('漏水');assert.ok(await p.locator('#cards .case').count()>=1);
+await p.locator('#search').fill('妨害性自主');assert.match(await p.locator('#searchAid').innerText(),/身體自主與性別安全/);assert.match(await p.locator('#searchAid').innerText(),/113/);assert.match(await p.locator('#searchAid').innerText(),/性騷擾與申訴/);assert.equal(await p.locator('#cards .case').count(),0);
+await p.locator('#search').fill('男友借我20萬不還錢');assert.ok(await p.locator('#cards .case').count()>0);
 await p.locator('#search').fill('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);
 await p.locator('#reset').click();assert.equal(await p.locator('#cards .case').count(),publicCount);
 await p.locator('#qopts button').nth(2).click();assert.match(await p.locator('#feedback').innerText(),/答對/);
 await p.goto('http://127.0.0.1:8765/justice/editor.html');await p.waitForFunction(n=>document.getElementById('baseCount').textContent===String(n),publicCount);
-await p.locator('#new').click();await p.locator('#title').fill('TEST draft only');await p.locator('#save').click();assert.equal(await p.locator('#draftCount').innerText(),'1');assert.equal(await p.locator('#export').isDisabled(),true);
+assert.equal(await p.locator('#cat option').count(),17);await p.locator('#new').click();await p.locator('#cat').selectOption('body');assert.ok(await p.locator('#sensitiveGate').isVisible());await p.locator('#cat').selectOption('neighbor');assert.equal(await p.locator('#sensitiveGate').isVisible(),false);await p.locator('#title').fill('TEST draft only');await p.locator('#save').click();assert.equal(await p.locator('#draftCount').innerText(),'1');assert.equal(await p.locator('#export').isDisabled(),true);
 await p.locator('#approve').click();assert.match(await p.locator('#status').innerText(),/缺少/);
 await p.locator('#new').click();
 const values={title:'TEST approved only',question:'TEST',court:'TEST',caseNo:'TEST',decisionDate:'2025-01-01',facts:'TEST',claims:'TEST',answer:'TEST',result:'TEST',tip:'TEST',sourceName:'TEST',source:'https://judgment.judicial.gov.tw/FJUD/default.aspx',revision:'TEST'};
