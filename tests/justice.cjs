@@ -3,6 +3,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const p=await b.newPage({viewport:{width:1280,height:900},acceptDownloads:true});let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
 await p.goto('http://127.0.0.1:8765/justice/');await p.waitForFunction(n=>document.querySelectorAll('#cards .case').length===n,publicCount);
 assert.equal(await p.locator('#categories button').count(),9);
+assert.equal(await p.locator('#categories .topic-icon svg').count(),9);
+assert.ok(await p.locator('.hero-art').isVisible());
+await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.ok(await p.locator('#search').isVisible());
+await p.setViewportSize({width:1280,height:900});
 await p.locator('#search').fill('漏水');assert.ok(await p.locator('#cards .case').count()>=1);
 await p.locator('#search').fill('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);
 await p.locator('#reset').click();assert.equal(await p.locator('#cards .case').count(),publicCount);
