@@ -14,7 +14,13 @@ await query('車禍');assert.match(await p.locator('#searchAid').innerText(),/�
 await query('漏水');assert.ok(await p.locator('#cards .case').count()>=1);
 await query('妨害性自主');assert.match(await p.locator('#searchAid').innerText(),/身體自主與性別安全/);assert.match(await p.locator('#searchAid').innerText(),/113/);assert.match(await p.locator('#searchAid').innerText(),/性騷擾與申訴/);assert.equal(await p.locator('#cards .case').count(),0);
 await query('男友借我20萬不還錢');assert.ok(await p.locator('#cards .case').count()>0);
-await query('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);
+await query('騷擾');assert.match(await p.locator('#searchAid').innerText(),/身體自主與性別安全/);assert.match(await p.locator('#searchAid').innerText(),/人身安全與暴力/);assert.match(await p.locator('#searchAid').innerText(),/113/);
+await query('有人一直傳訊息給我');assert.match(await p.locator('#searchAid').innerText(),/人身安全與暴力/);
+await query('有人停我的位置');assert.match(await p.locator('#cards .case').first().innerText(),/車位/);
+await query('我家天花板一直滴水');assert.match(await p.locator('#cards .case').first().innerText(),/漏水/);
+await query('朋友欠我錢不還');assert.match(await p.locator('#cards .case').first().innerText(),/匯款紀錄/);
+await query('有人在網路罵我');assert.match(await p.locator('#cards .case').first().innerText(),/公然侮辱/);
+await query('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);assert.ok(await p.locator('#searchAid a[href="#topics"]').isVisible());assert.ok(await p.locator('#searchAid a[href="#help"]').isVisible());
 await p.locator('#reset').click();assert.ok(await p.locator('#find').isVisible());assert.equal(await p.locator('#cards .case').count(),publicCount);
 await p.locator('.navlinks a[href="#topics"]').click();await p.locator('#topics').waitFor({state:'visible'});assert.equal(await p.locator('#find').isVisible(),false);assert.ok(await p.locator('#categories').isVisible());
 await p.locator('#categories button').first().click();assert.ok(await p.locator('#library').isVisible());assert.match(await p.locator('#resultContext').innerText(),/鄰居/);
