@@ -17,6 +17,13 @@ await p.locator('#search').fill('男友借我20萬不還錢');assert.ok(await p.
 await p.locator('#search').fill('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);
 await p.locator('#reset').click();assert.equal(await p.locator('#cards .case').count(),publicCount);
 await p.locator('#qopts button').nth(2).click();assert.match(await p.locator('#feedback').innerText(),/答對/);
+for(const choice of [1,0,0]){await p.locator('#nextQ').click();await p.locator('#qopts button').nth(choice).click();}
+assert.match(await p.locator('#nextQ').innerText(),/完成作答/);
+await p.locator('#nextQ').click();assert.ok(await p.locator('#quizResult').isVisible());assert.equal(await p.locator('#resultScore').innerText(),'3 / 4');assert.equal(await p.locator('#quizPlay').isVisible(),false);
+await p.locator('#reviewQuiz').click();assert.equal(await p.locator('#quizReview .review-entry').count(),4);assert.match(await p.locator('#quizReview').innerText(),/答錯了/);assert.equal(await p.locator('#quizReview a').count(),4);assert.equal(await p.locator('#resultScore').innerText(),'3 / 4');
+await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await p.setViewportSize({width:1280,height:900});
+await p.locator('#reviewQuiz').click();assert.equal(await p.locator('#quizReview').isVisible(),false);await p.locator('#restartQuiz').click();assert.equal(await p.locator('#quizResult').isVisible(),false);assert.match(await p.locator('#qmeta').innerText(),/1 \/ 4 · 答對 0 題/);assert.ok(await p.locator('#nextQ').isDisabled());
+
 await p.goto('http://127.0.0.1:8765/justice/editor.html');await p.waitForFunction(n=>document.getElementById('baseCount').textContent===String(n),publicCount);
 assert.equal(await p.locator('#cat option').count(),17);await p.locator('#new').click();await p.locator('#cat').selectOption('body');assert.ok(await p.locator('#sensitiveGate').isVisible());await p.locator('#cat').selectOption('neighbor');assert.equal(await p.locator('#sensitiveGate').isVisible(),false);await p.locator('#title').fill('TEST draft only');await p.locator('#save').click();assert.equal(await p.locator('#draftCount').innerText(),'1');assert.equal(await p.locator('#export').isDisabled(),true);
 await p.locator('#approve').click();assert.match(await p.locator('#status').innerText(),/缺少/);
