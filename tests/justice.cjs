@@ -16,6 +16,10 @@ await p.locator('#search').fill('妨害性自主');assert.match(await p.locator(
 await p.locator('#search').fill('男友借我20萬不還錢');assert.ok(await p.locator('#cards .case').count()>0);
 await p.locator('#search').fill('無此詞測試');assert.equal(await p.locator('#cards .case').count(),0);
 await p.locator('#reset').click();assert.equal(await p.locator('#cards .case').count(),publicCount);
+assert.equal(await p.locator('#categories').isVisible(),false);
+await p.locator('#topicPanel > summary').click();assert.ok(await p.locator('#categories').isVisible());await p.locator('#topicPanel > summary').click();
+await p.locator('[data-query="車位"]').click();assert.equal(await p.locator('#search').inputValue(),'車位');assert.ok(await p.locator('#cards .case').count()>0);assert.ok(await p.locator('#cards .case').first().locator('a').first().isVisible());await p.locator('#reset').click();
+assert.equal(await p.locator('#quizPlay').isVisible(),false);await p.locator('#quizPanel > summary').click();
 await p.locator('#qopts button').nth(2).click();assert.match(await p.locator('#feedback').innerText(),/答對/);
 for(const choice of [1,0,0]){await p.locator('#nextQ').click();await p.locator('#qopts button').nth(choice).click();}
 assert.match(await p.locator('#nextQ').innerText(),/完成作答/);
