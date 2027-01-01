@@ -1,9 +1,14 @@
 {
   "version": 1,
-  "updatedOn": "2027-01-01",
-  "lastCheckedAt": "2027-01-01T07:04:15+08:00",
+  "updatedOn": "2027-01-02",
+  "lastCheckedAt": "2027-01-02T06:57:44+08:00",
   "coverage": "partial",
   "history": [
+    {
+      "date": "2027-01-02",
+      "checkedAt": "2027-01-02T06:57:44+08:00",
+      "coverage": "partial"
+    },
     {
       "date": "2027-01-01",
       "checkedAt": "2027-01-01T07:04:15+08:00",
